@@ -1,0 +1,11 @@
+---
+// @ts-ignore
+import cv from '../data/cv.json';
+
+const { name, title, profile_summary } = cv;
+---
+<section style="padding: 50px; text-align: center; background-color: #f8f9fa;">
+  <h1>{name}</h1>
+  <h2>{title}</h2>
+  <p>{profile_summary}</p>
+</section>

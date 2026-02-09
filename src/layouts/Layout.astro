@@ -1,0 +1,28 @@
+---
+import Navegacio from "../components/Navegacio.astro" ;
+import Peu from "../components/Peu.astro";
+
+---
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="/styles/global.css">
+        <title>My Astro Project</title>  
+    </head>
+    <body style="display: flex; flex-direction: column; min-height: 100vh;">
+        <a href="#main-content" class="skip-link" style="position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden;background:#fff;color:#000;z-index:100;outline:2px solid #000;" onfocus="this.style.left='0';this.style.width='auto';this.style.height='auto';this.style.padding='8px';">Saltar al contingut principal</a>
+        <header style="display: flex; align-items: center;">
+            <h1>Hola Soy Pau</h1>
+            <div style="flex: 1; display: flex; justify-content: center; margin-left: 50px;">
+                <Navegacio />
+            </div>
+        </header>
+        <div style="flex: 1;">
+            <slot />
+        </div>
+        <Peu peu="© 2024 My Astro Project" />
+    </body>
+</html>

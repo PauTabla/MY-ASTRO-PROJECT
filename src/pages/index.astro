@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navegacio from '../components/Navegacio.astro';
+import Peu from '../components/Peu.astro';
+import Boto from '../components/Boto.astro';
+import Hero from '../components/Hero.astro';
+import cv from '../data/cv.json';
+---
+<Layout>
+    <Hero />
+    <section aria-labelledby="projectes-title" style="margin: 2rem 0;">
+      <h2 id="projectes-title" style="text-align:center;">Projectes</h2>
+      <ul style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; justify-items: center; list-style: none; padding: 0; max-width: 900px; margin: 0 auto;">
+        {cv.projects.slice(0, 4).map(project => (
+          <li>
+            <figure style="margin:0; text-align:center;">
+              <img src={project.image} alt={project.description} width="400" height="225" style="max-width:100%;height:auto;border-radius:8px;display:block;margin:0 auto;" loading="lazy" />
+              <figcaption style="margin-top:0.5rem;">
+                <strong>{project.name}</strong>: {project.description}
+              </figcaption>
+            </figure>
+            <p style="text-align:center;"><a href={project.url} target="_blank" rel="noopener noreferrer">Visita el projecte</a></p>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <Boto text="Go to Information" href="/informacio" />
+    <Boto text="Go to Contact" href="/contacte" />
+</Layout>
+
+
+
